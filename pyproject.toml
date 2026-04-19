@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vss-translate"
+version = "0.1.0"
+description = "Translate between OEM-proprietary vehicle signals and the COVESA VSS standard"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "vss-translate contributors" },
+]
+keywords = [
+    "automotive",
+    "vehicle",
+    "COVESA",
+    "VSS",
+    "CAN bus",
+    "OBD-II",
+    "connected car",
+    "vehicle signals",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Scientific/Engineering :: Interface Engine/Protocol Translator",
+]
+dependencies = []
+
+[project.optional-dependencies]
+can = ["python-can>=4.0", "cantools>=39.0"]
+cli = ["click>=8.0"]
+all = ["python-can>=4.0", "cantools>=39.0", "click>=8.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+vss-translate = "vss_translate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/vss-translate/vss-translate"
+Documentation = "https://github.com/vss-translate/vss-translate#readme"
+Repository = "https://github.com/vss-translate/vss-translate"
+Issues = "https://github.com/vss-translate/vss-translate/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
