@@ -27,9 +27,10 @@ Quick start::
     print(detection.brand)  # "mercedes"
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .translator import SignalTranslator
+from .dbc_parser import DBCParser, DBCSignal, MappingSuggestion
 from .models import (
     BrandDetectionResult,
     DataType,
@@ -57,6 +58,10 @@ from .vss import (
 __all__ = [
     # Main API
     "SignalTranslator",
+    # DBC Parser
+    "DBCParser",
+    "DBCSignal",
+    "MappingSuggestion",
     # Models
     "BrandDetectionResult",
     "DataType",

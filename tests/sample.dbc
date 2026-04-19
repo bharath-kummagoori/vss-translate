@@ -1,0 +1,73 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: ESP ECM TCM IC TPM BCM HVAC
+
+BO_ 512 ESP_Status: 8 ESP
+ SG_ ESP_VehicleSpeed : 0|16@1+ (0.01,0) [0|655.35] "km/h" Vector__XXX
+ SG_ ESP_BrakeActive : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ESP_BrakePedalPos : 17|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+ SG_ ESP_YawRate : 25|16@1- (0.01,0) [-327.68|327.67] "deg/s" Vector__XXX
+
+BO_ 776 ECM_Engine: 8 ECM
+ SG_ ECM_EngineSpeed : 0|16@1+ (0.25,0) [0|16383.75] "rpm" Vector__XXX
+ SG_ ECM_CoolantTemp : 16|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ ECM_OilTemp : 24|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ ECM_ThrottlePos : 32|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+ SG_ ECM_EngineLoad : 40|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+
+BO_ 784 TCM_Transmission: 4 TCM
+ SG_ TCM_CurrentGear : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ TCM_TransTemp : 8|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+
+BO_ 1024 IC_Dashboard: 8 IC
+ SG_ IC_FuelLevel : 0|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+ SG_ IC_FuelRange : 8|16@1+ (0.1,0) [0|6553.5] "km" Vector__XXX
+ SG_ IC_Odometer : 24|24@1+ (0.1,0) [0|1677721.5] "km" Vector__XXX
+ SG_ IC_OutsideTemp : 48|8@1- (0.5,-40) [-40|87.5] "degC" Vector__XXX
+
+BO_ 1056 TPM_TirePressure: 8 TPM
+ SG_ TPM_TirePressFL : 0|8@1+ (0.01375,0) [0|3.50625] "bar" Vector__XXX
+ SG_ TPM_TirePressFR : 8|8@1+ (0.01375,0) [0|3.50625] "bar" Vector__XXX
+ SG_ TPM_TirePressRL : 16|8@1+ (0.01375,0) [0|3.50625] "bar" Vector__XXX
+ SG_ TPM_TirePressRR : 24|8@1+ (0.01375,0) [0|3.50625] "bar" Vector__XXX
+
+BO_ 1280 BCM_Body: 8 BCM
+ SG_ BCM_HighBeam : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_LowBeam : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_TurnLeft : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_TurnRight : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_HazardLight : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_DoorOpenFL : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_DoorOpenFR : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_DoorOpenRL : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_DoorOpenRR : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_TrunkOpen : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_HoodOpen : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_DriverBelt : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_PassengerBelt : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1536 HVAC_Climate: 4 HVAC
+ SG_ HVAC_ACActive : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1792 EPS_Steering: 4 ESP
+ SG_ EPS_SteeringAngle : 0|16@1- (0.1,0) [-3276.8|3276.7] "deg" Vector__XXX
+
+BO_ 2048 ACC_CruiseControl: 4 ESP
+ SG_ ACC_CruiseActive : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ACC_CruiseSetSpeed : 8|8@1+ (1,0) [0|255] "km/h" Vector__XXX
+
+BO_ 2304 HV_Battery: 8 ECM
+ SG_ HV_BatterySOC : 0|8@1+ (0.5,0) [0|100] "%" Vector__XXX
+ SG_ HV_BatteryVoltage : 8|16@1+ (0.1,0) [0|6553.5] "V" Vector__XXX
+ SG_ HV_BatteryTempAvg : 24|8@1- (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ HV_ElectricRange : 32|16@1+ (0.1,0) [0|6553.5] "km" Vector__XXX
+ SG_ HV_ChargingActive : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+
+CM_ SG_ 512 ESP_VehicleSpeed "Vehicle speed from ESP module";
+CM_ SG_ 776 ECM_EngineSpeed "Engine crankshaft speed";
+CM_ SG_ 776 ECM_CoolantTemp "Engine coolant temperature sensor";
+CM_ SG_ 1024 IC_Odometer "Total distance traveled";
